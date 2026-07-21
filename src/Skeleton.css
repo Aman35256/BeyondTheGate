@@ -1,0 +1,78 @@
+/* Skeleton Card base properties */
+.skeleton-card {
+  pointer-events: none;
+  border-top-color: transparent !important; /* Hide accent top border during skeleton state */
+  box-shadow: 0 8px 32px var(--shadow-color) !important;
+}
+
+.skeleton-card::before {
+  display: none; /* Disable top slide highlight animation on skeleton */
+}
+
+/* Pulsing keyframe animation for linear gradient shift */
+@keyframes skeleton-pulse {
+  0% {
+    background-position: 150% 0;
+  }
+  100% {
+    background-position: -150% 0;
+  }
+}
+
+/* Base line skeleton elements styling with gradient slide */
+.skeleton-line {
+  background: linear-gradient(90deg, 
+    rgba(255, 255, 255, 0.05) 25%, 
+    rgba(255, 255, 255, 0.12) 50%, 
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 300% 100%;
+  animation: skeleton-pulse 1.6s infinite ease-in-out;
+  border-radius: 8px;
+}
+
+/* Light theme overrides for skeleton lines */
+body.light-theme .skeleton-line {
+  background: linear-gradient(90deg, 
+    rgba(15, 23, 42, 0.06) 25%, 
+    rgba(15, 23, 42, 0.13) 50%, 
+    rgba(15, 23, 42, 0.06) 75%
+  );
+  background-size: 300% 100%;
+}
+
+/* Specific component dimensions */
+.skeleton-title {
+  width: 60%;
+  height: 24px;
+}
+
+.skeleton-badge {
+  width: 75px;
+  height: 24px;
+  border-radius: 30px;
+}
+
+.skeleton-specialty {
+  width: 90%;
+  height: 18px;
+  margin: 15px 0 20px 0;
+}
+
+.skeleton-detail {
+  width: 55%;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.skeleton-rating {
+  width: 65px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.skeleton-button {
+  width: 105px;
+  height: 38px;
+  border-radius: 12px;
+}
